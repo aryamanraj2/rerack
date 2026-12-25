@@ -16,6 +16,23 @@ An Xcode project that builds with no warnings and launches on the simulator, wit
 - `ReRack-Info.plist`
 - `scripts/run_app.sh`
 
+## Skills
+
+| Stage | Use | Take from it |
+|---|---|---|
+| Writing the project file | `axiom:axiom-build`, `skills/xcode-debugging.md` | how to tell a broken project from a stale cache |
+| Actor isolation settings | `axiom:axiom-concurrency`, `skills/swift-concurrency.md` | what main-actor by default means for the `ServerClient` and for `Codable` types |
+| Tabs and screens | `swiftui-expert-skill`, `references/modern-apis.md` and `references/state-management.md` | `Tab` API, `@State` with `@Observable`, `.task`, `.refreshable` |
+| Tab structure | `axiom:axiom-swiftui`, `skills/nav.md` | one `NavigationStack` per tab |
+| Choosing symbols | `axiom:axiom-design`, `skills/sf-symbols.md` | check that each symbol exists on iOS 18 |
+| Health call | `axiom:axiom-networking`, `skills/networking-discipline.md` | timeouts, no reachability check before the call |
+| Tests | `axiom:axiom-testing`, `skills/swift-testing.md` | `#expect`, `#require`, async tests |
+| Build fails twice for the same reason | agent `axiom:build-fixer` | environment causes before code causes |
+
+**Audits when done:** `axiom:concurrency-auditor`, `axiom:networking-auditor`.
+
+**This brief wins over the skills on:** no design tokens, no theme and no extra architecture yet, even where a skill suggests setting them up first. The project file itself has no test. `Bundled`, `Health` and `ServerClient` do.
+
 ## Project setup
 
 Write `ReRack.xcodeproj/project.pbxproj` by hand. XcodeGen and Tuist are not installed. Do not install them.
@@ -78,7 +95,7 @@ In `ReRackTests`, using Swift Testing:
 2. `xcodebuild -project ReRack.xcodeproj -scheme ReRack -destination 'platform=iOS Simulator,name=rerack-m0a' -derivedDataPath .derived build` succeeds with **zero** warnings. Count them with grep and give the number.
 3. The same command with `test` passes. Give the number of tests.
 4. Create a new file `ReRack/Home/Probe.swift` with an empty struct, build, confirm it compiled without touching the project file, then delete it. This proves the folder sync works.
-5. `scripts/run_app.sh rerack-m0a` prints a screenshot path. Take light and dark (`xcrun simctl ui rerack-m0a appearance dark`) of Home, and one of Gym with the server off. If you have no way to tap in the simulator, add nothing to the app for it: say so and give Home only.
+5. `scripts/run_app.sh rerack-m0a` prints a screenshot path. Take light and dark (`xcrun simctl ui rerack-m0a appearance dark`) of Home, and one of each other tab, with the server off. Switch tabs with `axe tap --label Gym --udid $UDID`.
 6. A throwaway server proves the network path. In another shell run
    `python3 -c "import http.server,json;H=type('H',(http.server.BaseHTTPRequestHandler,),{'do_GET':lambda s:(s.send_response(200),s.send_header('Content-Type','application/json'),s.end_headers(),s.wfile.write(json.dumps({'ok':True,'sarvam_key':False,'server_time':1798200000.12}).encode()))});http.server.HTTPServer(('127.0.0.1',8000),H).serve_forever()"`
    and confirm the Gym screen says "Server on, no Sarvam key". Stop it afterwards. If port 8000 is taken, another builder may be using it. Do not kill it: use another port and set `serverURL` with a `-serverURL` launch argument, which `UserDefaults` reads by itself.

@@ -31,6 +31,17 @@ What the orchestrator already confirmed on Dec 25:
 
 If the API behaves differently from the docs, trust the API and write it in your report.
 
+## Skills
+
+| Stage | Use | Take from it |
+|---|---|---|
+| Every route, the error mapping and the cost log | `superpowers:test-driven-development` | the test list below is your order of work. Watch each one fail first |
+| An SDK or API surprise | `superpowers:systematic-debugging` | read the SDK source in `server/.venv` before changing our code |
+| Code is complete | `ponytail:ponytail-review` | three files should be enough. Cut what is not needed |
+| Before the report | `superpowers:requesting-code-review` | ask the reviewer to try to leak the key, and to break the validation |
+
+There are no iOS skills in this brief. If a skill about the Claude API or AI SDKs offers itself, skip it. This is Sarvam, and its own docs are the source.
+
 ## Setup that exists
 
 `server/pyproject.toml` and `server/uv.lock` are there. Use `uv` only: `uv sync`, `uv run`. Python 3.12 or newer. Add a dependency only if it is truly needed, and say why.

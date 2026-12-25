@@ -21,6 +21,44 @@ I can log a full Push workout, start to finish, one-handed, with the server off,
 
 SessionCore is read only. Read all of it before you write anything: `Engine.timeline`, `Engine.finishAt`, `Engine.undo`, `Plates`, `Targets`, `Picks`. If you find yourself writing workout logic in the app, it probably exists there. If it is missing or wrong, report it.
 
+## Skills
+
+A big brief. Build it in these stages, in this order, and load each stage's skills when you get there.
+
+| Stage | Use | Take from it |
+|---|---|---|
+| 1. Models and store | `axiom:axiom-data`, `skills/swiftdata.md` and `skills/codable.md` | relationships, `#Index`, `Data` for coded values, no `try?` that hides a failure |
+| 1 | `superpowers:test-driven-development` | rotation, resume, finish, last time and superset order, all before any view |
+| 1 | `axiom:axiom-concurrency`, `skills/swift-concurrency.md` | models stay on the main actor |
+| 1 | `swiftui-expert-skill`, `references/state-management.md` | who owns `WorkoutStore`, and how views get only the values they need |
+| 2. Screens and navigation | `axiom:axiom-swiftui`, `skills/architecture.md` and `skills/nav.md` | the cover from Home, and resuming it |
+| 2 | `swiftui-expert-skill`, `references/list-patterns.md`, `view-structure.md`, `sheet-navigation-patterns.md`, `text-formatting.md` | stable identity, small rows, `.sheet(item:)`, number formats |
+| 2 | `axiom:axiom-swiftui`, `skills/containers-ref.md` and `skills/search-ref.md` | reorder and swipe in a list, and the add-lift search |
+| 3. Touch | `swiftui-gestures`, `SKILL.md` and `references/gesture-patterns.md` | hold to repeat on the nudges, long press on a set, and neither one blocking the scroll |
+| 3 | `swiftui-animation` | `contentTransition(.numericText())` on nudges, scoped animation. Almost nothing on logging a set |
+| 3 | `axiom:axiom-media`, `skills/haptics.md` | `.sensoryFeedback` for set done, nudge and rest over |
+| 4. Rest timer | `axiom:axiom-integration`, `skills/push-notifications.md`, the parts on **local** notifications and asking for permission | ask at the first rest, replace the pending one, clear it when the app is back in front |
+| 5. Look | `swiftui-design-skill`, `references/anti-ai-slop.md` and `design-review.md` | score each screen, and fix anything under 8 |
+| 5 | **read** `~/.claude/skills/impeccable/reference/ios.md`, `harden.md`, `onboard.md`, `clarify.md`, `polish.md` | edge cases, empty states, short copy |
+| 5 | `axiom:axiom-accessibility`, `skills/accessibility-diag.md` | one VoiceOver element per set, large text |
+| 6. Speed | `axiom:axiom-swiftui`, `skills/swiftui-performance.md` | logging one set must redraw that lift only. Prove it with `Self._printChanges()`, then remove the call |
+
+**Audits when done, in this order, three at once:**
+
+1. `axiom:swiftdata-auditor`, `axiom:codable-auditor`, `axiom:concurrency-auditor`
+2. `axiom:swiftui-architecture-auditor`, `axiom:swiftui-performance-analyzer`, `axiom:swiftui-nav-auditor`
+3. `axiom:accessibility-auditor`, `axiom:ux-flow-auditor`, `axiom:energy-auditor`
+
+**This brief wins over the skills on:**
+
+- **Look.** The picked direction is the design. No new accent colour, no serif, no glass in the list.
+- **Architecture.** One `WorkoutStore`, plain views, models from the contract. No view model per screen, no repository layer, no protocols for testing.
+- **Schema versions.** `VersionedSchema` and migrations are not needed before the first release. If an auditor asks for them, reject it with that reason.
+- **CloudKit rules.** We do not sync with iCloud, so `.unique` is fine.
+- **Tests.** Test first for the store and all logic. Views are proven by driving the app and by screenshots.
+
+**For the final reviewer:** ask it to find a way to lose a logged set: a failed save, a kill in the middle of a set, finishing twice, or removing a lift.
+
 ## Data
 
 Models exactly as in `docs/CONTRACTS.md` section 4. One `ModelContainer`, main context only.
@@ -109,7 +147,7 @@ With an in-memory container:
 ## Acceptance checks
 
 1. Build with zero warnings. All tests pass, in the app and in SessionCore. Give the counts.
-2. With no server running, do a full Push on the simulator, all 20 sets, with: one missed target that drops the next set, one PR, one note, one drop set, one added lift, one superset. The history needed for "last time" and the PR may come from a first workout you log yourself. If you cannot tap in the simulator, write a UI test in a throwaway file to drive it, and remove it before you report.
+2. With no server running, do a full Push on the simulator, all 20 sets, with: one missed target that drops the next set, one PR, one note, one drop set, one added lift, one superset. The history needed for "last time" and the PR may come from a first workout you log yourself. Drive it with `axe`, and keep the script you used in `shots/` so the orchestrator can run it again.
 3. In the middle of it, run `xcrun simctl terminate rerack-m1f dev.rerack.app`, launch again, and show that nothing is missing and the rest timer is right.
 4. Screenshots in light and dark: Home, Workout mid-set, Workout with the plate line, empty start with picks, the add list, History, one past workout. Two more at accessibility size 2.
 5. Look at each one and compare it with the picked direction. List any difference.

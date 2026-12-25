@@ -35,6 +35,17 @@ What the orchestrator already confirmed on Dec 25:
 
 **Budget for this whole brief: Rs 30.** The balance may be only Rs 100. Print a running total from `usage.jsonl` and stop at the limit. Stop at once on a 402.
 
+## Skills
+
+| Stage | Use | Take from it |
+|---|---|---|
+| The tag route and both scripts' logic | `superpowers:test-driven-development` | recorded answers first, real calls last. Tests cost nothing and calls do |
+| A wrong or odd answer from the API | `superpowers:systematic-debugging` | change one thing at a time and write down what it did. This is an experiment |
+| Code is complete | `ponytail:ponytail-review` | trial scripts stay short |
+| Both trial documents | `humanizer:humanizer` | plain writing without filler. Keep every number exact |
+
+**This brief wins over the skills on:** nothing may make a real call only to satisfy a test step. The budget comes first. If a skill about the Claude API, Bedrock or document AI on AWS offers itself, skip it. This is Sarvam.
+
 ## Part 1: tagging
 
 **The route.** `POST /sarvam/tag`, as in the contract, using the client, error mapping and cost log in `sarvam.py`.

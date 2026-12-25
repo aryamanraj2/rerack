@@ -22,3 +22,4 @@ One line each. Newest at the bottom.
 - Reps are prefilled from last time, like the weight. The routine's reps are used only when there is no history. The number on screen is the target for the miss rule.
 - A wait shorter than one setup (1.5 min) is not worth another lift, so the engine stops bringing work forward at that point.
 - A set is a PR when no earlier normal set of that lift had both the same or more weight and the same or more reps. The first ever session shows none.
+- Builders use the installed iOS, motion, design and process skills by stage. Each brief names them and says where the brief wins.

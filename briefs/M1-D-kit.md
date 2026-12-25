@@ -16,6 +16,21 @@ Another builder is writing `Engine.swift` and adding to `GymView.swift` in the s
 
 Signatures are in `docs/CONTRACTS.md` section 3. Match them exactly. Numbers come from `Config` or from the generated `Load` properties. If `reference/engine.js` exists, read its plates and tub maths for ideas. This brief wins where they differ.
 
+## Skills
+
+| Stage | Use | Take from it |
+|---|---|---|
+| Everything here | `superpowers:test-driven-development` | each worked example is a test before it is code |
+| Writing the Swift | `axiom:axiom-swift`, `skills/swift-modern.md` | value types, no floating point where whole numbers will do |
+| Tests | `axiom:axiom-testing`, `skills/swift-testing.md` | parameterised tests with `arguments:`, for the plate and rounding tables |
+| A wrong number | `superpowers:systematic-debugging` | work it out on paper first. If the brief's example is wrong, say so |
+
+**Audits when done:** `axiom:testing-auditor`, `axiom:swift-simplifier`.
+
+**This brief wins over the skills on:** public signatures and the numbers in the examples.
+
+**For the final reviewer:** ask it to check the plate search and the tub maths by hand on three cases that are not in this brief.
+
 ## Plates
 
 Work in whole quarter-kilos (`Int`) inside, so floating point never decides anything. Plates are per side and there are plenty of each.

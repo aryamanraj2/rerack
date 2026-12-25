@@ -19,6 +19,22 @@ Signatures are in `docs/CONTRACTS.md` section 3. Match them exactly. All numbers
 
 If `reference/engine.js` exists, read it for ideas about ordering and wording. Ignore its `diagnose` and `fix` code. Where it and this brief differ, this brief wins.
 
+## Skills
+
+| Stage | Use | Take from it |
+|---|---|---|
+| Everything here | `superpowers:test-driven-development` | this brief is ideal for it: the two worked examples first, then the fuzz test, then one rule at a time |
+| Writing the Swift | `axiom:axiom-swift`, `skills/swift-modern.md` | value types, `switch` expressions, clear names |
+| Tests | `axiom:axiom-testing`, `skills/swift-testing.md` | parameterised tests with `arguments:`, for the three reasons |
+| A fuzz failure | `superpowers:systematic-debugging` | shrink the failing seed by hand to the smallest session, make that a named test, then fix the cause |
+| The timing check | `axiom:axiom-performance`, `skills/swift-performance.md` | needless copies of `Session` inside loops |
+
+**Audits when done:** `axiom:testing-auditor`, `axiom:swift-performance-analyzer`, `axiom:swift-simplifier`.
+
+**This brief wins over the skills on:** public signatures, which are fixed by the contract, and plain readable code over clever speed. The engine handles about ten blocks.
+
+**For the final reviewer:** ask it to find a session where a logged set is lost or changed, or where a lift starts on a busy station. Give it the invariants in test 17.
+
 ## Words used below
 
 - **Unit:** one block, or all neighbouring blocks that share a `supersetId`. Units are never broken up except by the split move.

@@ -15,6 +15,39 @@ Only the picked version survives. Keep both self-contained.
 - `ReRack/Directions/` (new). Everything lives here: `DirectionA.swift`, `DirectionB.swift`, `Sample.swift`, `Pieces.swift`
 - `ReRack/RootView.swift`: only to show a direction when the app is launched with `-direction A` or `-direction B`. `UserDefaults.standard.string(forKey: "direction")` reads that by itself
 
+## Skills
+
+This brief leans on them the most. Work in these stages, and load each skill when its stage starts.
+
+| Stage | Use | Take from it |
+|---|---|---|
+| 1. Before any code | `swiftui-design-skill`, `references/anti-ai-slop.md` and `references/typography-color.md` | the banned patterns, and a type scale with real contrast in size |
+| 1 | **read** `~/.claude/skills/impeccable/reference/ios.md`, `operate.md`, `craft-floor.md` | the iOS slop test. This is an "Operate" screen: precision and restraint, not decoration |
+| 1 | `axiom:axiom-design`, `skills/hig.md`, `skills/typography-ref.md`, `skills/sf-symbols.md` | system type widths, tracking at large sizes, symbol weights that match text |
+| 2. Building the layout | `swiftui-expert-skill`, `references/view-structure.md`, `references/list-patterns.md`, `references/text-formatting.md` | small views, stable identity in `ForEach`, number formatting |
+| 2 | `axiom:axiom-swiftui`, `skills/layout.md` | the rail's heights without `GeometryReader`: a custom `Layout` or fixed scale |
+| 2 | **read** `~/.claude/skills/impeccable/reference/typeset.md` and `layout.md` | rhythm: tight inside a lift, generous between lifts |
+| 3. The motion | `swiftui-animation`, all of `SKILL.md`, then `references/animation-advanced.md` | spring choice, scoped animation, `contentTransition`, Reduce Motion |
+| 3 | `axiom:axiom-swiftui`, `skills/animation-ref.md` | how springs merge when Undo is tapped halfway through |
+| 3 | **read** `~/.agents/skills/apple-design/SKILL.md`, parts 3, 4, 7, 11, 13 and 14 | motion that can be interrupted, that comes back the way it went, and a haptic on the settle |
+| 3 | **read** `~/.agents/skills/swiftui-microinteractions/SKILL.md`, "Spring Presets" and "State & Code Rules" only | starting values to compare. "Physics settle" 0.45 / 0.7 and "Slow morph" 0.6 / 0.8 are the nearest to what we want |
+| 3 | `axiom:axiom-media`, `skills/haptics.md` | one soft haptic, timed to the settle and not the start |
+| 4. Looking at it | `swiftui-design-skill`, `references/design-review.md` | score both directions on its five dimensions. Fix anything under 8 |
+| 4 | **read** `~/.claude/skills/review-animations/SKILL.md` and `STANDARDS.md` | run its findings table and verdict on your motion code |
+| 4 | **read** `~/.claude/skills/impeccable/reference/critique.md` and `polish.md` | a hard look at your own screenshots |
+| 4 | `axiom:axiom-accessibility`, `skills/accessibility-diag.md` | labels, contrast, large text |
+
+**Audits when done, three at once:** `axiom:accessibility-auditor`, `axiom:swiftui-layout-auditor`, `axiom:swiftui-performance-analyzer`.
+
+**This brief wins over the skills on:**
+
+- **Colour.** `swiftui-design-skill` asks for a warm accent and a tinted background. We use neither. Colour is only for plates and station status.
+- **Type.** It also asks for a serif display font. We use SF Pro only.
+- **Style.** `swiftui-microinteractions` loves glass, glow, gradients, cyan and `DispatchQueue.main.asyncAfter`. Take its spring numbers and nothing of its look. Sequence with animation completions, not timers.
+- **Length.** `review-animations` blocks anything over 300 ms. The reroute is 600 to 800 ms on purpose: it is rare, it explains where each lift went, and it is the signature moment. Everything else on the screen does stay under 300 ms. Logging a set happens 20 times a session, so it gets almost no animation.
+- **Process.** The two directions are chosen already. Do not propose three, do not ask which one to build, and do not write a brand file.
+- **Tests.** This is a visual prototype, so no test-first here. Screenshots and recordings are the proof.
+
 ## The sample
 
 `Sample.swift` builds one `Session` from `SessionCore` types and the bundled exercises: Push, started 24 minutes ago.
@@ -81,13 +114,11 @@ Compare a few springs by recording and watching frames. Do not take the first on
 - iOS 26 and later draw bars with Liquid Glass by themselves. Let them. Do not add glass effects to list content.
 - Dynamic Type up to accessibility size 2 must not clip or overlap. VoiceOver reads a set as one element, such as "Set 2, last time 30 kilos, 9 reps, today 30 kilos, 10 reps, not done".
 
-If you have a SwiftUI or design skill installed, load it before you start. This brief wins where they differ.
-
 ## Acceptance checks
 
 1. Build with zero warnings.
-2. Screenshots at full size, named `shots/A-light.png` and so on. For **each** direction: light; dark; Bench Press in progress with the plate line; Taken settled; accessibility size 2 (`xcrun simctl ui rerack-m1e content_size accessibility-large`). To reach a state without tapping, read a launch argument such as `-state bench`.
-3. One recording per direction of the reroute and its undo, `shots/A-motion.mp4`, with `xcrun simctl io rerack-m1e recordVideo --codec h264`. To record without tapping, a launch argument `-state demo` plays it once after 2 seconds, and undoes it 3 seconds later. Pull out 8 frames across the move with ffmpeg and look at each one. Check that no block jumps, overlaps text or changes size suddenly.
+2. Screenshots at full size, named `shots/A-light.png` and so on. For **each** direction: light; dark; Bench Press in progress with the plate line; Taken settled; accessibility size 2 (`xcrun simctl ui rerack-m1e content_size accessibility-large`). Read a launch argument such as `-state bench` for each state, so a shot can be repeated.
+3. One recording per direction of the reroute and its undo, `shots/A-motion.mp4`, with `xcrun simctl io rerack-m1e recordVideo --codec h264`. Tap the Demo button with `axe` while recording. Record it once more with a second tap 200 ms after the first, to prove the move can be interrupted without a jump. Pull out 8 frames across the move with ffmpeg and look at each one. Check that no block jumps, overlaps text or changes size suddenly.
 4. Open every screenshot and write down three things you would still improve in each direction. Fix the two worst, then take them again.
 5. In the report, two sentences per direction on what it is best at and what it gives up. Do not recommend one.
 

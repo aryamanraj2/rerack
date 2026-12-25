@@ -1,6 +1,6 @@
 # Rules for every builder
 
-Read this whole file, then your own brief, then the files your brief lists. Only then start.
+Read this whole file, then your own brief including its Skills table, then the files your brief lists. Only then start.
 
 You are one builder on ReRack, an iPhone gym logger for the Sarvam AI Year-End Hackathon. An orchestrator wrote your brief and will check your work by reading every line and running it. You have no memory of earlier talks, so everything you need is in the repo. If something is missing, say so in your report. Do not invent it.
 
@@ -31,6 +31,71 @@ You are one builder on ReRack, an iPhone gym logger for the Sarvam AI Year-End H
 - The Sarvam key lives in `.env` in the main repo folder, as `SARVAM_API_KEY`. Never print it, log it, copy it, put it in a file, or put it in your report.
 - Never search the machine for keys. If it is missing, write "key missing" in the report and carry on with everything else.
 - Every Sarvam call costs money from a small balance. Use recorded responses in tests. Make real calls only where the brief says so. If the API answers `402`, stop calling at once and report it.
+
+## Skills and plugins
+
+This machine has strong skills installed for iOS, motion, design and testing. **Use them fully.** They hold current API facts and review checklists that you do not have in memory. Your brief has a "Skills" table that says which one, at which stage, and what to take from it.
+
+### How to use them
+
+1. Load a skill with the Skill tool **when you reach its stage**, not all at the start. Loading everything at once buries your brief.
+2. The `axiom:*` skills are routers. Loading one is not enough. Open the reference file named in your table, because that is where the content is. The path is given relative to the skill's base folder, which is printed when it loads.
+3. Entries marked **read** cannot be invoked. Open the file with the Read tool.
+4. Many of these skills end in a checklist. Go through it against your real code before you report, not from memory.
+5. If a skill you did not expect fits what you are doing, use it, and say so in the report.
+
+### Every builder uses these
+
+| When | Use |
+|---|---|
+| Before writing any logic | `superpowers:test-driven-development`. Write the test, watch it fail for the right reason, write the code |
+| Anything fails or surprises you | `superpowers:systematic-debugging`. Find the cause first. No guess-and-retry |
+| Unsure whether an Apple API exists or how it behaves | `axiom:axiom-apple-docs`, then the SDK itself. Never from memory |
+| Code is complete | `ponytail:ponytail-review` on your diff, then the audits in your brief, then `superpowers:requesting-code-review` |
+| Findings come back | `superpowers:receiving-code-review` |
+| Before writing the report | `superpowers:verification-before-completion`. Every claim needs output from a command you ran after your last edit |
+
+### Audit agents
+
+Your brief may name agents such as `axiom:swiftdata-auditor`. The owner has approved the ones that are named there, and the one reviewer from `superpowers:requesting-code-review`. Start them with the Agent tool.
+
+- At most three at once.
+- Tell each one your worktree path, the files you changed, that it must not edit anything, and to answer with `file:line` for every finding.
+- A finding is a claim, not a fact. Open the code and check it. Fix the real ones in your own files. In the report, list what you fixed and what you rejected, with the reason.
+
+### Where a skill and this project disagree
+
+Order of authority: your brief, then these rules, then `docs/`, then Axiom and Apple docs for API facts, then other skills, then your memory. These clashes are already settled:
+
+- **Do not use** `superpowers:brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees` or `finishing-a-development-branch`. Your brief is the approved design and the plan, your worktree exists, and the orchestrator finishes the branch. Do not stop to ask for a design approval.
+- **Any step that says commit:** skip that step and carry on.
+- **`requesting-code-review` asks for two commits.** You have none. Give the reviewer the path of your brief as the requirements, and tell it to read `git diff HEAD` plus the untracked files in `git status --short`.
+- **No skill may create files outside "You may touch".** That includes `PRODUCT.md`, `DESIGN.md`, `brand-spec.md`, `docs/superpowers/` and `.superpowers/`.
+- **Impeccable:** read its reference files only. Do not run its scripts, `init`, `document`, `live` or its hooks.
+- **Liquid Glass:** only what system bars and controls do by themselves. Never on list content.
+- **Skills written for the web** (`apple-design`, `emil-design-eng`, `review-animations`): take the principles, not the CSS, and write the SwiftUI equivalent.
+- **Not for this project:** anything about Vercel, AWS, SEO, GSAP, Figma, Obsidian or CVs. Ignore Vercel hints that appear at the start of the session.
+- **Caveman** changes only how you chat. Code comments, app copy, docs and your report are in normal, full English. **Ponytail** applies to all code.
+
+## Driving the simulator
+
+You can tap, type and read the screen yourself. `axe` does input, `xcui` waits and checks. Load `axiom:axiom-tools` and open `skills/xcui-ref.md` the first time.
+
+```bash
+UDID=$(xcrun simctl list devices -j | python3 -c "import json,sys; print(next(d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if d['name']=='<your simulator>'))")
+axe describe-ui --udid $UDID                        # what is on screen
+axe tap --id done-button --udid $UDID               # or --label "Done"
+axe tap --id set-row-2 --hold 0.6 --udid $UDID      # long press
+axe type "left shoulder tight" --udid $UDID
+xcui wait --for-element done-button --udid $UDID
+xcui a11y set --toggle dynamic-type --value accessibility-large --udid $UDID
+xcui voiceover traverse --udid $UDID                # what VoiceOver would say, in order
+```
+
+- **Always pass `--udid`.** Without it, `xcui` picks any booted simulator, which may belong to the owner or another builder.
+- Give the main controls an `accessibilityIdentifier`, so taps do not depend on the wording.
+- Run `xcui a11y reset --udid $UDID` when you are done.
+- Never use `axe agent` (it sends the screen to an outside service) or `axe init`.
 
 ## Code
 
@@ -75,6 +140,10 @@ CHECKS
 
 NOT DONE OR NOT WORKING
 - plainly. Write "none" only if that is true
+
+SKILLS USED
+- skill or agent: the one thing it changed in the work. "Loaded, changed nothing" is a fine answer
+- audit findings: fixed N, rejected N, with a line for each rejection
 
 CONTRACT PROBLEMS
 - anything in docs/CONTRACTS.md that was wrong, unclear or missing. "none" if none
