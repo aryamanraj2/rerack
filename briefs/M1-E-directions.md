@@ -141,7 +141,7 @@ Suggestions, except where it says must.
 
 ## Skills
 
-**Five skills lead this brief.** The owner installed them for exactly this work. Read each one in full at its stage and build from it. Axiom is only the reference shelf, further down. The Axiom message at the start of your session says you must use its skills for any SwiftUI work. For this brief the order below wins.
+**Six skills lead this brief.** The owner installed them for exactly this work. Read each one in full at its stage and build from it. Axiom is only the reference shelf, further down. The Axiom message at the start of your session says you must use its skills for any SwiftUI work. For this brief the order below wins.
 
 | Lead skill | How to open it | Owns |
 |---|---|---|
@@ -149,9 +149,10 @@ Suggestions, except where it says must.
 | `swiftui-microinteractions` | **read** `~/.agents/skills/swiftui-microinteractions/SKILL.md` | the object: metal, shaders, grains, press, haptic timing |
 | `apple-design` | **read** `~/.agents/skills/apple-design/SKILL.md` | the feel: tracking, velocity, interruption, sound with motion |
 | `swiftui-gestures` | Skill tool | the hand: turning the disc |
-| `swiftui-animation` | Skill tool | the motion: springs, keyframes, the reroute |
+| `motion-design`, by LottieFiles | **read** `/Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/reference/skills/motion-design/SKILL.md` | the direction of the motion: character, weight, choreography |
+| `swiftui-animation` | Skill tool | the motion in code: springs, keyframes, the reroute |
 
-The two marked **read** do not show up in the Skill tool. The first is over 100 KB, too long for one Read, so list its headings with `grep -n '^##'` and read it in parts.
+The three marked **read** do not show up in the Skill tool. `swiftui-microinteractions` is over 100 KB, too long for one Read, so list its headings with `grep -n '^##'` and read it in parts. The files named under `motion-design` below sit next to its `SKILL.md`.
 
 ### What to take, stage by stage
 
@@ -159,6 +160,7 @@ The two marked **read** do not show up in the Skill tool. The first is over 100 
 |---|---|---|
 | 1. Before any code | `swiftui-design-skill`: `SKILL.md`, `references/anti-ai-slop.md`, `references/typography-color.md` | the banned patterns, a type scale, "one signature detail at 120% effort per screen" |
 | 1 | `apple-design`, parts 15 and 16 | tracking and leading at very large sizes, the eight foundations |
+| 1 | `motion-design`: `director/motion-personality.md`, `director/emotion-mapping.md` | one motion character per direction, written down before any code: a signature curve, three durations, one way things arrive. The two directions must not move alike |
 | 1 | `frontend-design:frontend-design` | the two passes: plan, then attack your own plan. Skip the CSS |
 | 1 | **read** `~/.claude/skills/impeccable/reference/craft-floor.md`, `overdrive.md`, `delight.md` | the floor, and what "extraordinary" means for a tool someone uses mid-set |
 | 2. The object, machine | `swiftui-microinteractions`: "Metal Shaders", "SceneKit 3D Object Showcase", "SceneKit Metallic Badge" | the height field to normal to moving light recipe, the transparent SceneKit embed, the light rig. **Its headline trap is our disc:** flat pure metal facing the camera goes black. Use satin metal, a front fill light and a bevel |
@@ -168,10 +170,12 @@ The two marked **read** do not show up in the Skill tool. The first is over 100 
 | 3. The hand | `swiftui-gestures`: `SKILL.md`, `references/gesture-patterns.md` | drag to rotation, velocity, `UIGestureRecognizerRepresentable`, no fight with scrolling, the accessibility part |
 | 3 | `apple-design`, parts 1, 2, 4, 5, 6, 9 and 10 | react on touch down, one-to-one tracking, hand the velocity to the spring, project where the flick lands and snap that to a detent, soft ends |
 | 3 | `swiftui-microinteractions`: "Haptics", "Press Feedback" | one tick per detent, fire once per crossing and rearm, haptic on the way down |
-| 4. The motion | `swiftui-animation`: `SKILL.md`, `references/animation-advanced.md` | `KeyframeAnimator`, `CustomAnimation`, transactions, completions in place of timers |
+| 4. The motion, on paper | `motion-design`: `director/choreography.md`, `director/narrative-structure.md`, `reference/timing-easing-tables.md` | the reroute as setup, action, resolution. Which lift leads, what answers it, how much delay in total. Easing by material: metal is slower and never overshoots |
+| 4. The motion, in code | `swiftui-animation`: `SKILL.md`, `references/animation-advanced.md` | `KeyframeAnimator`, `CustomAnimation`, transactions, completions in place of timers |
 | 4 | `apple-design`, parts 3, 7, 11, 13 and 14 | turning a move around halfway, symmetric paths, sound and haptic on the same frame as the picture, Reduce Motion |
 | 4 | `swiftui-microinteractions`: "Spring Presets", and "Haptics" on `TimelineView` | spring values to start tuning from. Haptics fire on a phase change, never on the clock |
 | 5. Judging | `swiftui-design-skill`: `references/design-review.md` | five scores for each direction. Nothing under 9 on originality, nothing under 8 elsewhere |
+| 5 | `motion-design`: `reference/quality-checklist.md`, `reference/troubleshooting.md` | run it on your recordings, frame by frame. "Appropriate on 100th viewing" is the line that matters for logging a set |
 | 5 | the "Review Checklist" in `swiftui-animation` and in `swiftui-gestures` | go through both against your real code |
 | 5 | **read** `~/.claude/skills/review-animations/SKILL.md` and `STANDARDS.md`, `~/.claude/skills/impeccable/reference/critique.md` | a hard look at your own work |
 
@@ -189,7 +193,7 @@ Open one of these only when you have the question. Do not load them up front.
 
 ### Proof
 
-Under SKILLS USED in the report, each of the five lead skills gets its own line per direction: the technique you took, the `file:line` where it lives, and what it changed on screen. "Loaded, changed nothing" is not an answer for these five.
+Under SKILLS USED in the report, each of the six lead skills gets its own line per direction: the technique you took, the `file:line` where it lives, and what it changed on screen. "Loaded, changed nothing" is not an answer for these six.
 
 **Audits when done, three at once:** `axiom:accessibility-auditor`, `axiom:swiftui-performance-analyzer`, `axiom:energy-auditor`.
 
@@ -200,6 +204,7 @@ Under SKILLS USED in the report, each of the five lead skills gets its own line 
 - **`swiftui-microinteractions`: its house style.** No cyan, gold or glass, no emoji progress lines, no "Inferred from prompt" block, no `ContentView` registration, and files go where this brief says. Take its physics, shader and haptic knowledge.
 - **`swiftui-microinteractions`: chained `asyncAfter` and "refuse taps mid-morph".** Both break a motion that has to turn around halfway. Use one state that can be driven both ways.
 - **`swiftui-microinteractions`: its gesture-only press.** VoiceOver cannot use it. Keep a real `Button`, or add the button trait and an accessibility action.
+- **`motion-design`: a few of its fixed rules.** No constant ambient layer, because nothing draws when nothing moves. No wind-up before a logged set, which must answer at once. Its limit of 20 particles is for the web. Its colour advice and its Creator MCP suggestion do not apply. "Fitness" in its table points to big overshoot and bright bursts, which is the look the owner rejected. A rest line that turns at constant speed is a clock, so linear is right there.
 - **`swiftui-design-skill`: its warm accent, warm greys and serif headings.**
 - **iOS versions.** These skills are written for iOS 26 and 27. The app runs on iOS 18, so check every API and gate what is newer.
 - **Copied code.** `swiftui-microinteractions` is MIT. If you take a real piece of its code, not only the idea, say so in the report so that the licence notice can be added.
