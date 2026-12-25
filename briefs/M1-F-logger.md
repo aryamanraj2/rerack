@@ -36,6 +36,8 @@ A big brief. Build it in these stages, in this order, and load each stage's skil
 | 2 | `axiom:axiom-swiftui`, `skills/containers-ref.md` and `skills/search-ref.md` | reorder and swipe in a list, and the add-lift search |
 | 3. Touch | `swiftui-gestures`, `SKILL.md` and `references/gesture-patterns.md` | hold to repeat on the nudges, long press on a set, and neither one blocking the scroll |
 | 3 | `swiftui-animation` | `contentTransition(.numericText())` on nudges, scoped animation. Almost nothing on logging a set |
+| 3 | **read** `~/.agents/skills/swiftui-microinteractions/SKILL.md`, the parts "Haptics", "Press Feedback" and "State & Code Rules" | one tick per step, haptic on the way down, stable identity. Not its colours or its `asyncAfter` chains |
+| 3 | **read** `~/.agents/skills/apple-design/SKILL.md`, parts 1, 2, 3 and 10 | react on touch down, never make a tap wait for a motion |
 | 3 | `axiom:axiom-media`, `skills/haptics.md` | `.sensoryFeedback` for set done, nudge and rest over |
 | 4. Rest timer | `axiom:axiom-integration`, `skills/push-notifications.md`, the parts on **local** notifications and asking for permission | ask at the first rest, replace the pending one, clear it when the app is back in front |
 | 5. Look | `swiftui-design-skill`, `references/anti-ai-slop.md` and `design-review.md` | score each screen, and fix anything under 8 |

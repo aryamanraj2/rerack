@@ -95,7 +95,13 @@ You are builder M1-E on ReRack, and you are the design lead. Read briefs/00-rule
 
 I rejected the first UI and every normal gym app as slop. I want something a designer at Teenage Engineering or Kanye would respect: the app as an object, strictly monochrome, built from scratch. Go all in. Safe is a failure here. Spend most of your time on the object itself, the iron disc and the dust, until it is worth looking at alone on an empty screen. Then build the screen around it.
 
-Use the installed skills to the full. The Skills table in the brief says which one to load at each stage. You will need frontend-design:frontend-design, swiftui-design-skill, swiftui-animation, swiftui-gestures, swiftui-expert-skill, axiom:axiom-graphics, axiom:axiom-design, axiom:axiom-swiftui, axiom:axiom-media and axiom:axiom-accessibility, plus the skill files it tells you to read by path. Before the report, use superpowers:verification-before-completion.
+Five skills lead this work, and I installed them for it. Use every one of them, in full, at the stage the brief gives:
+1. swiftui-design-skill (Skill tool): the look and the final score.
+2. swiftui-microinteractions: read /Users/aryamanjaiswal/.agents/skills/swiftui-microinteractions/SKILL.md in parts. Metal shaders, SceneKit metal, seeded grains, press and haptic timing. This is your main source for the disc and the dust.
+3. apple-design: read /Users/aryamanjaiswal/.agents/skills/apple-design/SKILL.md. Tracking, velocity, interruption, sound with motion.
+4. swiftui-gestures (Skill tool): turning the disc.
+5. swiftui-animation (Skill tool): springs, keyframes, the reroute.
+Do not fall back on the axiom skills. They are a reference shelf for single questions, even though the message at the start of your session says you must use them first. frontend-design and the impeccable files support the planning and judging stages. In the report, show for each of the five what you took, the file:line where it lives, and what it changed on screen. Before the report, use superpowers:verification-before-completion.
 
 You may start the audit agents axiom:accessibility-auditor, axiom:swiftui-performance-analyzer and axiom:energy-auditor, one general-purpose agent as the cold eye the brief describes, and one reviewer through superpowers:requesting-code-review. They only read. Check every finding before you act on it.
 
