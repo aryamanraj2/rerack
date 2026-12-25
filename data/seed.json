@@ -1,0 +1,56 @@
+{
+  "placeholder": true,
+  "gym": {
+    "id": "home-gym",
+    "name": "My gym",
+    "stations": [
+      {"station": "bench", "count": 2},
+      {"station": "incline_bench", "count": 1},
+      {"station": "adjustable_bench", "count": 3},
+      {"station": "squat_rack", "count": 1},
+      {"station": "platform", "count": 1},
+      {"station": "smith", "count": 1},
+      {"station": "dumbbells", "count": 4},
+      {"station": "ez_bar", "count": 2},
+      {"station": "cable", "count": 2},
+      {"station": "lat_pulldown", "count": 1},
+      {"station": "seated_row", "count": 1},
+      {"station": "chest_press", "count": 1},
+      {"station": "shoulder_press", "count": 1},
+      {"station": "pec_deck", "count": 1},
+      {"station": "preacher", "count": 1},
+      {"station": "dip_bars", "count": 1},
+      {"station": "pullup_bar", "count": 1},
+      {"station": "leg_press", "count": 1},
+      {"station": "leg_extension", "count": 1},
+      {"station": "leg_curl", "count": 1},
+      {"station": "calf_raise", "count": 1}
+    ]
+  },
+  "routines": [
+    {"name": "Push", "items": [
+      {"exercise_id": "bench-press", "sets": 4, "reps": 8},
+      {"exercise_id": "incline-dumbbell-press", "sets": 3, "reps": 10},
+      {"exercise_id": "seated-dumbbell-press", "sets": 3, "reps": 10},
+      {"exercise_id": "cable-fly", "sets": 3, "reps": 12},
+      {"exercise_id": "dumbbell-lateral-raise", "sets": 4, "reps": 15},
+      {"exercise_id": "cable-pushdown", "sets": 3, "reps": 12}
+    ]},
+    {"name": "Pull", "items": [
+      {"exercise_id": "barbell-row", "sets": 4, "reps": 8},
+      {"exercise_id": "lat-pulldown", "sets": 3, "reps": 10},
+      {"exercise_id": "seated-cable-row", "sets": 3, "reps": 10},
+      {"exercise_id": "face-pull", "sets": 3, "reps": 15},
+      {"exercise_id": "ez-bar-curl", "sets": 3, "reps": 10},
+      {"exercise_id": "hammer-curl", "sets": 3, "reps": 12}
+    ]},
+    {"name": "Legs", "items": [
+      {"exercise_id": "back-squat", "sets": 4, "reps": 6},
+      {"exercise_id": "romanian-deadlift", "sets": 3, "reps": 8},
+      {"exercise_id": "leg-press", "sets": 3, "reps": 10},
+      {"exercise_id": "seated-leg-curl", "sets": 3, "reps": 12},
+      {"exercise_id": "leg-extension", "sets": 3, "reps": 12},
+      {"exercise_id": "machine-calf-raise", "sets": 4, "reps": 12}
+    ]}
+  ]
+}

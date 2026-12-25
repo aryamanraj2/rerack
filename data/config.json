@@ -1,0 +1,24 @@
+{
+  "timing": {
+    "compound_set_minutes": 3.0,
+    "isolation_set_minutes": 1.9,
+    "setup_minutes": 1.5,
+    "occupied_minutes": 10,
+    "queue_minutes": 20,
+    "work_in_max_wait_minutes": 10,
+    "hold_seconds": 60
+  },
+  "rest": { "compound_seconds": 150, "isolation_seconds": 75 },
+  "fatigue": { "per_set": 0.011, "cap": 0.12 },
+  "target_miss": { "reps": 2, "drop": 0.05 },
+  "plates_kg": [25, 20, 15, 10, 5, 2.5, 1.25],
+  "prism": {
+    "apply_at": 0.8,
+    "suggest_at": 0.5,
+    "avoid_at": 0.7,
+    "timeout_ms": 700,
+    "max_moves": 4,
+    "recent_moves": 10
+  },
+  "tub": { "confirm_below": 0.8, "protein_g_per_kg": 1.6 }
+}
