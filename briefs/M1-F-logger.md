@@ -1,6 +1,6 @@
 # M1-F: the logger
 
-**Do not start until the orchestrator has filled in the next line.**
+**Do not start until M1-E part 2 has been merged and the orchestrator has filled in the next line.** The orchestrator also updates the look and the file list in this brief then, because the Workout, Home, History and finish screens will already exist as views on sample data.
 **Picked direction:** NOT PICKED YET
 
 **Worktree:** `/Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m1-f`
@@ -51,7 +51,7 @@ A big brief. Build it in these stages, in this order, and load each stage's skil
 
 **This brief wins over the skills on:**
 
-- **Look.** The picked direction is the design. No new accent colour, no serif, no glass in the list.
+- **Look.** The picked direction is the design. No hue, no stock look creeping back in.
 - **Architecture.** One `WorkoutStore`, plain views, models from the contract. No view model per screen, no repository layer, no protocols for testing.
 - **Schema versions.** `VersionedSchema` and migrations are not needed before the first release. If an auditor asks for them, reject it with that reason.
 - **CloudKit rules.** We do not sync with iCloud, so `.unique` is fine.

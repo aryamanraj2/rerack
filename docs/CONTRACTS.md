@@ -208,7 +208,9 @@ Settings in `UserDefaults`: `memberId` (a UUID string made once), `displayName`,
 
 Base URL `http://127.0.0.1:8000`. The server binds to 127.0.0.1 only.
 
-Every error has the same shape and the app falls back to local behaviour for all of them:
+A request with a JSON body must send `Content-Type: application/json`. `URLSession` does not add it. The server refuses anything else with `bad_request`, so that a web page cannot spend credits.
+
+Every error from our routes has the same shape, and the app falls back to local behaviour for all of them. An unknown path or method answers in FastAPI's own shape, so the app treats any status other than 200 or 202 as a failure and never depends on the body:
 
 ```json
 {"error": {"code": "out_of_credits", "message": "Sarvam credits ran out."}}
@@ -255,13 +257,13 @@ One Prism request with one `choice` question per button. Our code has already ma
 }
 ```
 
-`minutes_left` is null when there is no time limit.
+`minutes_left` is null or left out when there is no time limit. `free_in_minutes` is null or left out when the station is not coming back, such as a broken one. Swift leaves nil values out by itself.
 
 ```json
 {"answers": {"occupied": {"choice": "shuffle", "probabilities": {"shuffle": 0.83, "swap:smith-bench-press": 0.17}}}, "latency_ms": 240}
 ```
 
-The app reads `probabilities[choice]`. Prism's `confidence` field is dropped on purpose.
+`choice` is the option with the highest probability. An answer where it is not is a `bad_answer`. The app reads `probabilities[choice]`. Prism's `confidence` field is dropped on purpose.
 
 ### `POST /sarvam/note`
 

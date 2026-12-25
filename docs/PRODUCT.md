@@ -81,15 +81,16 @@ A note such as "left shoulder thoda tight hai" is read by Prism. It returns whic
 
 ## Design bar
 
-It must feel like a shipped iOS app, not a hackathon demo.
+The app is an object, not a logger with a theme. The bar is Teenage Engineering and Yeezy, not other gym apps. A designer should stop at one screenshot.
 
 - One-handed, sweaty, mid-set. Primary actions in the bottom third. Targets of 52 pt or more in the logger.
-- Numbers are the biggest thing on screen. Monospaced digits.
-- The list is the default view, like Hevy. **The reroute is the signature moment:** blocks lift, slide to their new times and settle with a spring. Each block keeps its identity through the move.
-- Quiet surfaces. Colour carries meaning only: plate colours (25 red, 20 blue, 15 yellow, 10 green, 5 white) and station status. Status never relies on colour alone.
-- Native controls, SF Symbols, Dynamic Type, VoiceOver labels, Reduce Motion, light and dark.
-- Haptics on set done, reroute settle and "your turn".
-- Avoid gradient cards, glowing AI sparkles, emoji, dashboard tiles, long explanations, anything that looks generated.
-- Copy is short and plain. Say "bench", not "equipment". No em dashes.
+- Numbers are the biggest thing on screen. Changing digits never shift their neighbours.
+- The whole session is visible on the Workout screen. **The reroute is the signature moment:** every lift keeps its identity through the move and lands with weight.
+- **No hue.** Black, white and neutral greys only. Plates are told apart by size and number, station status by tone, shape and a word.
+- Everything visible is true. Every mark carries real data or does a job.
+- A custom control is welcome when it is better to use than the native one. It still supports VoiceOver, Dynamic Type and Reduce Motion, in light and dark.
+- Haptics on set done, reroute settle and "your turn". Short sounds that never stop my music and respect the silent switch.
+- Avoid cards in a stack, progress rings, pills, gradients, glows, sparkles, emoji, dashboard tiles, long explanations, anything that looks generated.
+- Copy is lower case, short and plain. Say "bench", not "equipment". No em dashes.
 
 Screens: Home, Workout, Gym, Tub, History.

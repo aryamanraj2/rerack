@@ -46,6 +46,14 @@ What the orchestrator already confirmed on Dec 25:
 
 **This brief wins over the skills on:** nothing may make a real call only to satisfy a test step. The budget comes first. If a skill about the Claude API, Bedrock or document AI on AWS offers itself, skip it. This is Sarvam.
 
+## Part 0: three small server fixes
+
+Found in review after the server was merged. Test first, each on its own.
+
+1. When Sarvam answers 200 and the SDK cannot parse the reply, the cost line says 0 tokens and Rs 0, though the call was billed. Log the tokens from the raw reply when they are there, and the real status.
+2. An answer whose `choice` is not the option with the highest probability passes today. Make it a `bad_answer`. Ties are fine.
+3. `scripts/run_server.sh` hides a `.env` line that cannot be parsed, on purpose, so the key is never printed. When `.env` exists but `SARVAM_API_KEY` ends up empty, print one line that says so, without the content.
+
 ## Part 1: tagging
 
 **The route.** `POST /sarvam/tag`, as in the contract, using the client, error mapping and cost log in `sarvam.py`.

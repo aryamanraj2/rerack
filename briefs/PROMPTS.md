@@ -1,10 +1,10 @@
 # Prompts to paste
 
-One builder per terminal. Start it in its worktree, on Sonnet 5.6 with high effort. The orchestrator creates the worktree before each prompt is used.
+One builder per terminal. Start it in its worktree, on Sonnet 5.6 with high effort unless it says otherwise. The orchestrator creates the worktree before each prompt is used.
 
 ## M0-A
 
-**When:** Now.
+**When:** Done, merged.
 
 ```
 cd /Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m0-a
@@ -24,7 +24,7 @@ Do not commit, push, branch or open a pull request. Finish with the report in th
 
 ## M0-B
 
-**When:** Now.
+**When:** Done, merged. The real Prism call is still open.
 
 ```
 cd /Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m0-b
@@ -84,27 +84,29 @@ Do not commit, push, branch or open a pull request. Finish with the report in th
 
 ## M1-E
 
-**When:** After the M0 gate.
+**When:** Now. **On Opus 5.6, extra high effort,** not Sonnet. Keep the session open after part 1, because part 2 continues in it.
 
 ```
 cd /Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m1-e
 ```
 
 ```
-You are builder M1-E on ReRack. Read briefs/00-rules.md fully, then briefs/M1-E-directions.md, then the docs they list, before you write anything.
+You are builder M1-E on ReRack, and you are the design lead. Read briefs/00-rules.md fully, then briefs/M1-E-directions.md, then docs/PRODUCT.md. Then open every image in /Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/reference/ui/ with the Read tool and really look at them, before you write anything.
 
-Use the installed skills to the full. The Skills table in your brief says which one to load at each stage and what to take from it. Load them with the Skill tool when you reach that stage, and open the reference files it names. You will need swiftui-design-skill, swiftui-animation, swiftui-expert-skill, axiom:axiom-design, axiom:axiom-swiftui, axiom:axiom-media and axiom:axiom-accessibility, plus the skill files it tells you to read by path. Before the report, use superpowers:verification-before-completion.
+I rejected the first UI and every normal gym app as slop. I want something a designer at Teenage Engineering or Kanye would respect: the app as an object, strictly monochrome, built from scratch. Go all in. Safe is a failure here. Spend most of your time on the object itself, the iron disc and the dust, until it is worth looking at alone on an empty screen. Then build the screen around it.
 
-You may start the audit agents axiom:accessibility-auditor, axiom:swiftui-layout-auditor and axiom:swiftui-performance-analyzer, and one reviewer through superpowers:requesting-code-review. They only read. Check every finding in the code before you act on it.
+Use the installed skills to the full. The Skills table in the brief says which one to load at each stage. You will need frontend-design:frontend-design, swiftui-design-skill, swiftui-animation, swiftui-gestures, swiftui-expert-skill, axiom:axiom-graphics, axiom:axiom-design, axiom:axiom-swiftui, axiom:axiom-media and axiom:axiom-accessibility, plus the skill files it tells you to read by path. Before the report, use superpowers:verification-before-completion.
 
-The brief is the approved design and plan, so do not brainstorm, write another plan, or wait for approval. Where a skill and the brief disagree, the brief wins. Do exactly this brief and nothing more.
+You may start the audit agents axiom:accessibility-auditor, axiom:swiftui-performance-analyzer and axiom:energy-auditor, one general-purpose agent as the cold eye the brief describes, and one reviewer through superpowers:requesting-code-review. They only read. Check every finding before you act on it.
 
-Do not commit, push, branch or open a pull request. Finish with the report in the exact format from 00-rules.md, including SKILLS USED.
+The two directions are set, so do not brainstorm others or wait for approval. Where a skill and the brief disagree, the brief wins. Look at your own screenshots at least five rounds for each direction, and be harder on them than I would be.
+
+Do part 1 only, then stop. Do not commit, push, branch or open a pull request. Finish with the report in the exact format from 00-rules.md, including SKILLS USED, with the full path of every screenshot and recording. I will pick a direction and you will continue with part 2.
 ```
 
 ## M1-F
 
-**When:** After C and D are merged and a direction is picked.
+**When:** After C, D and part 2 of E are merged. The orchestrator updates this brief first.
 
 ```
 cd /Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m1-f

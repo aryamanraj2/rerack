@@ -23,3 +23,9 @@ One line each. Newest at the bottom.
 - A wait shorter than one setup (1.5 min) is not worth another lift, so the engine stops bringing work forward at that point.
 - A set is a PR when no earlier normal set of that lift had both the same or more weight and the same or more reps. The first ever session shows none.
 - Builders use the installed iOS, motion, design and process skills by stage. Each brief names them and says where the brief wins.
+- The app has no hue at all, by the owner's choice. This replaces the real plate colours: plates are told apart by size and number.
+- Copy is lower case everywhere, exercise names included.
+- The Workout screen is chosen from two built directions, machine and dust. The app shell's stock screens are placeholders.
+- Shaders need Apple's Metal Toolchain, a separate Xcode download: `xcodebuild -downloadComponent MetalToolchain`. The README has to say so.
+- `LM_SKIP_METADATA_EXTRACTION` is on to keep the build free of warnings. It has to go if App Intents are added, such as buttons on a Live Activity.
+- Pictures in `reference/ui/` belong to other people. They stay out of git.
