@@ -1,0 +1,27 @@
+{
+  "state": {
+    "remaining": [
+      {"lift": "Bench Press", "muscle": "Chest", "sets_left": 3, "needs": ["Bench"]},
+      {"lift": "Cable Fly", "muscle": "Chest", "sets_left": 3, "needs": ["Cable"]}
+    ],
+    "blocked_lift": "Bench Press",
+    "taken": [{"station": "Smith machine", "free_in_minutes": 6}],
+    "minutes_left": 42,
+    "avoid": ["Overhead press"],
+    "recent_moves": [{"reason": "occupied", "move": "shuffle", "kept": true}]
+  },
+  "questions": {
+    "occupied": {
+      "shuffle": "Do Cable Fly now and Bench Press in about 10 minutes. Finishes 1 minute later than planned. Bench Press loses about 3% to fatigue.",
+      "swap:smith-bench-press": "Do Smith Bench Press now instead of Bench Press. Same muscle, same movement. Finishes on time."
+    },
+    "queue": {
+      "shuffle": "Do Cable Fly now and Bench Press in about 20 minutes. Finishes 11 minutes later than planned. Bench Press loses about 3% to fatigue.",
+      "swap:dumbbell-bench-press": "Do Dumbbell Bench Press now instead of Bench Press. Same muscle, same movement. Finishes on time."
+    },
+    "broken": {
+      "swap:dumbbell-bench-press": "Do Dumbbell Bench Press now instead of Bench Press. Same muscle, same movement. Finishes on time.",
+      "skip": "Drop Bench Press for today and go on to Cable Fly. Finishes 9 minutes early. Chest gets 3 fewer sets."
+    }
+  }
+}
