@@ -29,3 +29,7 @@ One line each. Newest at the bottom.
 - Shaders need Apple's Metal Toolchain, a separate Xcode download: `xcodebuild -downloadComponent MetalToolchain`. The README has to say so.
 - `LM_SKIP_METADATA_EXTRACTION` is on to keep the build free of warnings. It has to go if App Intents are added, such as buttons on a Live Activity.
 - Pictures in `reference/ui/` belong to other people. They stay out of git.
+- Machine is the direction. Both were too brutalist for the owner, so it gets lighter, thinner and calmer before anything else is built on it.
+- Dust is not a direction any more, but its parts stay: the reroute in grains, the receipt, and one grain for one kilo.
+- `ui-backup` keeps both first directions as they were. Nobody commits to it.
+- Every brief gets a new builder chat. Only fixes and the next stage of the same brief stay in the old one.
