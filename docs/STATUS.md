@@ -6,12 +6,12 @@
 |---|---|
 | M0-A app shell | merged |
 | M0-B server | merged, with a real recorded Prism reply in the tests |
-| M1-E the look, part 1 | ready to start, on Opus |
-| M1-C reroute engine | ready once M0 passes |
-| M1-D plates, targets, picks, tub maths | ready once M0 passes |
-| M1-E the look, part 2 | waits for the pick |
-| M1-F logger | waits for C, D and part 2 of E |
-| M1-G server fixes, tagging and Document AI trial | waits for the key and two tub photos |
+| M1-E the look, two directions | done. Kept whole on the branch `ui-backup` |
+| UI-2 machine, made quiet | ready, on Opus. Branch `ui` |
+| M1-C reroute engine | ready. Branch `engine` |
+| M1-D plates, targets, picks, tub maths | ready. Branch `kit` |
+| M1-F logger | waits for C, D and UI-2 |
+| M1-G server fixes, tagging and Document AI trial | waits for a free slot. The Document AI trial also needs two tub photos |
 
 **Placeholder data:** the split, the gym stations and the exercise tags in `/data`. The screens in the app shell.
 

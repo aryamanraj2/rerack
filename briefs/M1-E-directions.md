@@ -242,6 +242,8 @@ Stop and start over if you see any of these: rounded cards in a stack, a progres
 
 ## Part 2: after the pick
 
+**Replaced.** The owner picked machine and wants it much quieter, so `briefs/UI-2-refine.md` takes over from here. Nothing below is built from this brief. The seeds for the other screens stay as notes for a later one.
+
 The orchestrator pastes the pick and any changes. Then, in this order:
 
 1. **The kit.** Move what the picked direction needs to `ReRack/Look/`: type, greys, material, the object, sound, haptics. Delete `ReRack/Directions/` and the direction not picked, its fonts included.

@@ -1,7 +1,7 @@
 # M1-F: the logger
 
-**Do not start until M1-E part 2 has been merged and the orchestrator has filled in the next line.** The orchestrator also updates the look and the file list in this brief then, because the Workout, Home, History and finish screens will already exist as views on sample data.
-**Picked direction:** NOT PICKED YET
+**Do not start until UI-2 has been merged and the orchestrator has filled in the next line.** The orchestrator also updates the look and the file list in this brief then, because the Workout, Home, History and finish screens will already exist as views on sample data.
+**Picked direction:** machine, refined in `briefs/UI-2-refine.md`. The study is NOT PICKED YET
 
 **Worktree:** `/Users/aryamanjaiswal/Downloads/Github_pulls/Gym_app/worktrees/m1-f`
 **Simulator:** `rerack-m1f`. Create it with
