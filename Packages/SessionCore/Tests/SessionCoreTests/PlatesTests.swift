@@ -22,6 +22,18 @@ struct PlatesTests {
         #expect(Plates.change(on: [20], to: total, barKg: 20, plates: plates) == nil)
     }
 
+    @Test(arguments: [1002.5, 1_000_000, 1e17])
+    func perSideStopsAtAThousandKilos(total: Double) {
+        #expect(Plates.perSide(total: 1000, barKg: 20, plates: plates) != nil)
+        #expect(Plates.perSide(total: total, barKg: 20, plates: plates) == nil)
+    }
+
+    @Test(arguments: [1002.5, 1_000_000, 1e17])
+    func changeStopsAtAThousandKilos(total: Double) {
+        #expect(Plates.change(on: [25], to: 1000, barKg: 20, plates: plates) != nil)
+        #expect(Plates.change(on: [25], to: total, barKg: 20, plates: plates) == nil)
+    }
+
     @Test func otherBarsWork() {
         #expect(Plates.perSide(total: 30, barKg: 10, plates: plates) == [10])
         #expect(Plates.perSide(total: 40, barKg: 0, plates: plates) == [20])

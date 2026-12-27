@@ -66,6 +66,12 @@ struct TubTests {
         #expect(verdict(label(), body: bad) == nil)
     }
 
+    @Test func dailyProteinCanBeZeroButNotNegative() {
+        #expect(verdict(label(), daily: 0)?.gapGrams == 112)
+        #expect(verdict(label(), daily: -1) == nil)
+        #expect(verdict(label(), daily: .nan) == nil)
+    }
+
     @Test func proteinCannotBeMoreThanTheServing() {
         #expect(verdict(label(serving: 33, protein: 33.1)) == nil)
         #expect(verdict(label(serving: 33, protein: 33))?.proteinPercent == 100)
