@@ -64,6 +64,24 @@ struct TargetsTests {
         #expect(Targets.afterLogging(before.sets[0].id, in: before, config: strict).sets[1].targetKg == 72.5)
     }
 
+    @Test(arguments: [70, 75] as [Double])
+    func aNextSetAlreadyAsLightIsLeftAlone(planned: Double) {
+        let before = block(.barbell, [done(80, 6), todo(planned), todo(80)])
+        #expect(Targets.afterLogging(before.sets[0].id, in: before, config: config) == before)
+    }
+
+    @Test func aMissNeverGoesDownToNothing() {
+        let raise = block(.dumbbell, [done(1, 5), todo(1)])
+        #expect(Targets.afterLogging(raise.sets[0].id, in: raise, config: config) == raise)
+        let blank = block(.dumbbell, [done(1, 5), todo(nil)])
+        #expect(Targets.afterLogging(blank.sets[0].id, in: blank, config: config) == blank)
+    }
+
+    @Test func bodyweightCanDropToNoAddedWeight() {
+        let before = block(.bodyweight, [done(1, 5), todo(1)])
+        #expect(Targets.afterLogging(before.sets[0].id, in: before, config: config).sets[1].targetKg == 0)
+    }
+
     @Test func aBlankNextWeightIsFilledIn() {
         let before = block(.barbell, [done(80, 6), todo(nil)])
         #expect(Targets.afterLogging(before.sets[0].id, in: before, config: config).sets[1].targetKg == 75)
@@ -114,6 +132,8 @@ struct TargetsTests {
         (1, [PastSet(kg: 80, reps: 8), PastSet(kg: 75, reps: 9)], [PastSet(kg: 80, reps: 8)]),
         (2, [PastSet(kg: nil, reps: 12)], [PastSet(kg: nil, reps: 12), PastSet(kg: nil, reps: 12)]),
         (2, [], [PastSet(kg: nil, reps: 10), PastSet(kg: nil, reps: 10)]),
+        // No reps last time says nothing about reps, but the weight still counts.
+        (2, [PastSet(kg: 80, reps: 0)], [PastSet(kg: 80, reps: 10), PastSet(kg: 80, reps: 10)]),
         (0, [PastSet(kg: 80, reps: 8)], []),
         (-1, [], []),
     ] as [(Int, [PastSet], [PastSet])])
