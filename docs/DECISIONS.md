@@ -33,3 +33,9 @@ One line each. Newest at the bottom.
 - Dust is not a direction any more, but its parts stay: the reroute in grains, the receipt, and one grain for one kilo.
 - `ui-backup` keeps both first directions as they were. Nobody commits to it.
 - Every brief gets a new builder chat. Only fixes and the next stage of the same brief stay in the old one.
+- A missed set never raises the next one, and never takes it to 0 kg, except added weight on bodyweight lifts.
+- A pick only says "Usually next" or "You do this often" with enough history behind it. Until then it says something weaker.
+- A swapped-in lift starts with an empty note. "Seat 4" belongs to the old machine. Undo brings the note back.
+- When the time limit cuts the lift that is taken, the move says "Leave out", not "Keep the order".
+- Every move says so when it starts with standing around, because Prism chooses from the sentences alone.
+- Taking a station that nothing left needs never cuts work, even past the time limit.
