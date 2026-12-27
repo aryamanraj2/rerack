@@ -31,7 +31,8 @@ public enum Picks {
         let followed = max(1, followers.count), similar = max(1, musclesOfSimilar.count)
         func score(_ exercise: Exercise) -> (total: Int, why: String) {
             let muscle = exercise.muscle
-            let usual = 3 * 5 * similar * followers.count { $0.contains(exercise.id) }
+            let timesNext = followers.count { $0.contains(exercise.id) }
+            let usual = 3 * 5 * similar * timesNext
             let missing = if trained.contains(muscle) {
                 0
             } else if history.isEmpty {
@@ -39,14 +40,16 @@ public enum Picks {
             } else {
                 2 * 5 * followed * musclesOfSimilar.count { $0.contains(muscle) }
             }
-            let familiar = followed * similar * min(5, timesDone[exercise.id, default: 0])
+            let times = timesDone[exercise.id, default: 0]
+            let familiar = followed * similar * min(5, times)
 
-            let why = switch max(usual, missing, familiar) {
-            case 0: "Free now"
-            case usual: "Usually next"
-            case missing: "No \(muscle.name.lowercased()) yet"
-            default: "You do this often"
-            }
+            // A part gives the reason only when its words are true. `max` keeps the first of equal parts.
+            let reasons = [
+                (part: usual, why: "Usually next", isTrue: timesNext >= 2 && timesNext * 3 >= followers.count),
+                (part: missing, why: "No \(muscle.name.lowercased()) yet", isTrue: missing > 0),
+                (part: familiar, why: "You do this often", isTrue: times >= 3),
+            ]
+            let why = reasons.filter(\.isTrue).max { $0.part < $1.part }?.why ?? "Free now"
             return (usual + missing + familiar, why)
         }
 
