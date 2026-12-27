@@ -38,7 +38,7 @@ public enum Tub {
     /// Nil when the numbers cannot belong to a real tub. Nothing is rounded.
     public static func verdict(_ label: TubLabel, priceInr: Double, bodyKg: Double, dailyProteinG: Double,
                                config: Config) -> TubVerdict? {
-        guard label.netGrams > 0, label.servingGrams > 0, label.proteinGrams > 0, priceInr > 0, bodyKg > 0,
+        guard label.netGrams > 0, label.servingGrams > 0, label.proteinGrams > 0, priceInr > 0, bodyKg > 0, dailyProteinG >= 0,
               label.proteinGrams <= label.servingGrams else { return nil }
 
         let scoops = label.netGrams / label.servingGrams

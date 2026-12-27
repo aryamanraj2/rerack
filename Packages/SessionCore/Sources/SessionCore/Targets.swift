@@ -21,8 +21,10 @@ public enum Targets {
         else { return block }
 
         let lighter = Plates.round(kg * (1 - config.targetMiss.drop), load: block.exercise.load)
-        // Rounding can land on the same weight, or above it when the logged weight is off the grid.
-        guard lighter < kg else { return block }
+        // Rounding can land on the same weight, above it when the logged weight is off the grid, or on nothing.
+        guard lighter < kg, lighter > 0 || block.exercise.load == .bodyweight else { return block }
+        // A miss never adds weight to a set that was already planned as light.
+        if let planned = block.sets[next].targetKg, planned <= lighter { return block }
         var block = block
         block.sets[next].targetKg = lighter
         return block
@@ -37,7 +39,8 @@ public enum Targets {
     public static func prefill(count: Int, reps: Int, lastTime: [PastSet]) -> [SessionSet] {
         (0..<max(0, count)).map { index in
             let past = index < lastTime.count ? lastTime[index] : lastTime.last
-            return SessionSet(targetReps: past?.reps ?? reps, targetKg: past?.kg)
+            let pastReps = past?.reps ?? 0
+            return SessionSet(targetReps: pastReps > 0 ? pastReps : reps, targetKg: past?.kg)
         }
     }
 }

@@ -60,7 +60,7 @@ struct PicksTests {
         let picks = next(try session(), history: pushAndPull)
         // Bench: 3 x 4/5 + 4/5. Pushdown: 4/5. Pulldown: 3 x 1/5 + 1/5, a tie that catalog order settles.
         #expect(picks.map(\.id) == ["bench-press", "cable-pushdown", "lat-pulldown"])
-        #expect(picks.map(\.why) == ["Usually next", "You do this often", "Usually next"])
+        #expect(picks.map(\.why) == ["Usually next", "You do this often", "Free now"])
     }
 
     @Test func aLiftOnlyPlannedDoesNotCountAsTheLastOne() throws {
@@ -94,6 +94,54 @@ struct PicksTests {
 
     @Test func workoutsWithNothingInThemAreNoHistory() throws {
         #expect(next(try session(), history: [[], []]) == next(try session()))
+    }
+
+    @Test func onePastWorkoutIsNotAHabit() throws {
+        let incline = [try lift("incline-dumbbell-press")]
+        let after = next(try session(logged: ["bench-press"]), catalog: incline, history: [["bench-press", "incline-dumbbell-press"]])
+        #expect(after.map(\.why) == ["Free now"])
+        let first = next(try session(), catalog: incline, history: [["incline-dumbbell-press"]])
+        #expect(first.map(\.why) == ["Free now"])
+    }
+
+    // The largest part has no true text, so the reason falls to the missing muscle.
+    @Test(arguments: [("plank", 20, "No abs yet"), ("hammer-curl", 15, "No biceps yet")])
+    func followingOnceInManyIsNotUsual(id: String, workouts: Int, why: String) throws {
+        let history = [["bench-press", id]] + Array(repeating: ["bench-press"], count: workouts - 1)
+        #expect(next(try session(logged: ["bench-press"]), catalog: [try lift(id)], history: history).map(\.why) == [why])
+    }
+
+    @Test(arguments: [(2, 4, "Usually next"), (2, 5, "Free now"), (3, 7, "You do this often")])
+    func usuallyNextNeedsAThirdOfTheWorkouts(followed: Int, other: Int, why: String) throws {
+        let history = Array(repeating: ["bench-press", "incline-dumbbell-press"], count: followed)
+            + Array(repeating: ["bench-press"], count: other)
+        let picks = next(try session(logged: ["bench-press"]), catalog: [try lift("incline-dumbbell-press")], history: history)
+        #expect(picks.map(\.why) == [why])
+    }
+
+    @Test(arguments: [(2, "Free now"), (3, "You do this often")])
+    func oftenNeedsThreeTimes(times: Int, why: String) throws {
+        let history = Array(repeating: ["back-squat", "plank"], count: times)
+        #expect(next(try session(), catalog: [try lift("plank")], history: history).map(\.why) == [why])
+    }
+
+    @Test func workoutsThatEndedOnTheLastLiftStillCount() throws {
+        let history = Array(repeating: ["bench-press", "incline-dumbbell-press"], count: 2)
+            + Array(repeating: ["cable-crunch", "bench-press"], count: 5)
+        let small = [try lift("incline-dumbbell-press"), try lift("cable-crunch")]
+        let picks = next(try session(logged: ["bench-press"]), catalog: small, history: history)
+        // Incline: 3 x 2/7 + 2/5 = 1.26. Crunch: 2 x 5/7 + 5/5 = 2.43.
+        #expect(picks.map(\.id) == ["cable-crunch", "incline-dumbbell-press"])
+        #expect(picks.map(\.why) == ["No abs yet", "Free now"])
+    }
+
+    @Test func anyLiftInTheSessionFindsSimilarWorkouts() throws {
+        // Only bench, not the pushdown logged last, links this session to the raise.
+        let history = [["bench-press", "dumbbell-lateral-raise"]] + Array(repeating: ["back-squat"], count: 4)
+        let small = [try lift("back-squat"), try lift("dumbbell-lateral-raise")]
+        let picks = next(try session(logged: ["bench-press", "cable-pushdown"]), catalog: small, history: history)
+        #expect(picks.map(\.id) == ["dumbbell-lateral-raise", "back-squat"])
+        #expect(picks.map(\.why) == ["No shoulders yet", "You do this often"])
     }
 
     @Test func familiarStopsCountingAtFive() throws {

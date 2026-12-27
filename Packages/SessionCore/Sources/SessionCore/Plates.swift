@@ -60,7 +60,8 @@ public enum Plates {
     }
 
     private static func sideQuarters(total: Double, barKg: Double) -> Int? {
-        guard let both = quarters(total - barKg), both >= 0, both.isMultiple(of: 2) else { return nil }
+        // No bar holds more than a tonne, and a mistyped total must not build a huge list of plates.
+        guard total <= 1000, let both = quarters(total - barKg), both >= 0, both.isMultiple(of: 2) else { return nil }
         return both / 2
     }
 
