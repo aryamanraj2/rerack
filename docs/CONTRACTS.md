@@ -48,7 +48,7 @@ public enum Availability: Sendable, Hashable { case free, busy(until: Date), gon
 public struct GymView: Sendable, Hashable {
     public var stations: [Station: Availability]
     public init(stations: [Station: Availability])
-    public init(state: GymState, me: String, now: Date)
+    public init(state: GymState, me: String, now: Date, config: Config)
     public func marking(_ station: Station, _ reason: TakenReason, now: Date, config: Config) -> GymView
     /// The worst of its stations. A station the gym lacks counts as free when `planned`, otherwise as gone.
     public func availability(of exercise: Exercise, planned: Bool) -> Availability
@@ -91,7 +91,7 @@ public enum Plates {
     public static func round(_ kg: Double, load: Load) -> Double
 }
 
-public struct PastSet: Sendable, Hashable { public var kg: Double?; public var reps: Int }
+public struct PastSet: Sendable, Hashable { public var kg: Double?; public var reps: Int }   // public init(kg:reps:)
 
 public enum Targets {
     /// Applies the miss rule to the next unlogged normal set of the block, after `setId` was logged.
@@ -117,6 +117,7 @@ public struct TubLabel: Codable, Sendable, Hashable {
     public var netGrams, servingGrams, proteinGrams: Double   // proteinGrams is per serving
     public var ingredients: String
     public var aminoAmountsListed: Bool
+    // public init with every field, in this order
 }
 
 public struct TubVerdict: Sendable, Hashable {
